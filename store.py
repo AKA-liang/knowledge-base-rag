@@ -7,7 +7,7 @@ import chromadb
 from chromadb.config import Settings
 import requests
 import numpy as np
-from config import KNOWLEDGE_DIR, EMBEDDING_API_URL, EMBEDDING_API_KEY, EMBEDDING_MODEL
+from config import EMBEDDING_API_URL, EMBEDDING_API_KEY, EMBEDDING_MODEL
 
 CHROMA_DB_PATH = "./chroma knowledge"
 

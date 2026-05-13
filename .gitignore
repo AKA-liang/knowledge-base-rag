@@ -6,9 +6,17 @@ __pycache__/
 # ChromaDB local data
 chroma/
 
+# Environment variables (contains secrets)
+.env
+
 # Temporary files
 *.log
 *.tmp
+contact_name.png
+verify.png
+input_verify.png
+result.png
+last_chat.png
 
 # IDE
 .vscode/

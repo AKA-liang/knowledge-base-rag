@@ -125,11 +125,25 @@ pip install chromadb requests pdfplumber python-docx
 ```
 
 **4. 配置 Embedding API**
-编辑 `config.py`，替换以下内容：
-```python
-EMBEDDING_API_URL = "你的Embedding API地址"
-EMBEDDING_API_KEY = "你的API Key"
-EMBEDDING_MODEL = "你的模型名"
+
+方式一：设置环境变量（推荐）
+```bash
+# Linux/Mac
+export EMBEDDING_API_URL="你的API地址"
+export EMBEDDING_API_KEY="你的API密钥"
+export EMBEDDING_MODEL="你的模型名"
+
+# Windows PowerShell
+$env:EMBEDDING_API_URL="你的API地址"
+$env:EMBEDDING_API_KEY="你的API密钥"
+$env:EMBEDDING_MODEL="你的模型名"
+```
+
+方式二：创建 .env 文件
+```bash
+# 复制示例文件
+copy .env.example .env
+# 编辑 .env，填入你的实际值
 ```
 
 **5. 初始化索引**
