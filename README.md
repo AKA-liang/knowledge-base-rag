@@ -99,4 +99,85 @@ pip install chromadb requests pdfplumber python-docx
 
 ---
 
+## 复用指南（如何部署到自己的环境）
+
+### 环境要求
+- Python 3.10+（推荐 conda 管理）
+- 网络可访问 Embedding API
+
+### 部署步骤
+
+**1. 克隆仓库**
+```bash
+git clone https://github.com/AKA-liang/knowledge-base-rag.git
+cd knowledge-base-rag
+```
+
+**2. 创建 Python 环境**
+```bash
+conda create -n kb-rag python=3.10
+conda activate kb-rag
+```
+
+**3. 安装依赖**
+```bash
+pip install chromadb requests pdfplumber python-docx
+```
+
+**4. 配置 Embedding API**
+编辑 `config.py`，替换以下内容：
+```python
+EMBEDDING_API_URL = "你的Embedding API地址"
+EMBEDDING_API_KEY = "你的API Key"
+EMBEDDING_MODEL = "你的模型名"
+```
+
+**5. 初始化索引**
+```bash
+cd knowledge-base-rag
+python -c "from store import get_embedding_client; from indexer import index_directory; index_directory(get_embedding_client(), verbose=True)"
+```
+
+**6. 添加知识（可选）**
+将文档放入 `knowledge/inbox/`，然后：
+```bash
+python process_inbox.py
+```
+
+**7. 测试检索**
+```bash
+python search.py 你的测试问题
+```
+
+### 目录结构说明
+
+```
+knowledge-base-rag/
+├── knowledge/
+│   ├── inbox/          ← 新文档放这里（自动分类）
+│   ├── 公司制度/        ← 内部制度文档（可自行添加）
+│   ├── 业务知识/        ← 业务流程文档（可自行添加）
+│   └── 技术文档/        ← 技术规格文档（可自行添加）
+└── chroma/             ← 向量数据库（自动生成，不要提交到Git）
+```
+
+### Agent 接入
+
+在 OpenClaw（或支持 Function Calling 的 Agent）中注册：
+
+```python
+# 注册 query_knowledge_base 函数
+# description: 当用户询问公司内部制度、业务流程、技术文档等需要精确信息时调用
+```
+
+### 常见问题
+
+| 问题 | 解决方案 |
+|:---|:---|
+| 检索结果为空 | 运行 `python indexer.py rebuild` 重建索引 |
+| API 连接失败 | 检查 `config.py` 中的 API URL 和 Key 是否正确 |
+| ChromaDB 报错 | 删除 `chroma/` 目录后重新 rebuild |
+
+---
+
 > Made with ❤️ by 毛线（OpenClaw AI Assistant）
